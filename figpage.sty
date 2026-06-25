@@ -41,14 +41,12 @@
     \setfigpagekeys{ #2 }
 
     \sbox{\figpagebox}{%
-        \begin{minipage}{\linewidth - \figwidth - \figspace }%
+        \begin{minipage}[t]{\linewidth - \figwidth - \figspace }%
             #3%
         \end{minipage}%
     }%
     \setlength{\figpageheight}{\ht\figpagebox + \dp\figpagebox}%
-    \begin{minipage}[t][\figpageheight]{\linewidth - \figwidth - \figspace}%
-        #3%
-    \end{minipage}%
+    \usebox{\figpagebox}%
     \hspace{\figspace}%
     \begin{minipage}[t][\figpageheight][c]{\figwidth}%
         \centering%
